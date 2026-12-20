@@ -97,6 +97,10 @@ h1 {
   padding: 45px 12px;
 }
 
+#reveal-toggle:checked ~ #welcome {
+  display: none;
+}
+
 #reveal-toggle:checked ~ #letter {
   display: block;
   animation: appear 1s ease;
@@ -274,6 +278,10 @@ function createSnow() {
 
 setInterval(createSnow, 250);
 </script>
+
+  <script>
+alert("O JavaScript está funcionando!");
+  </script>
 
 </body>
 </html>
