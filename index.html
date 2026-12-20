@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -19,7 +18,6 @@ body {
   color: white;
   min-height: 100vh;
   overflow-x: hidden;
-  transition: background 1s ease;
 }
 
 button {
@@ -27,12 +25,6 @@ button {
   font-family: inherit;
   border: none;
 }
-
-.hidden {
-  display: none !important;
-}
-
-/* NATAL */
 
 #christmasStage {
   min-height: 100vh;
@@ -73,12 +65,14 @@ h1 {
 }
 
 .gold-button {
+  display: inline-block;
   padding: 15px 28px;
   border-radius: 30px;
   background: linear-gradient(135deg, #e9d39a, #b9944c);
   color: #182116;
   font-size: 15px;
   font-weight: bold;
+  text-decoration: none;
   box-shadow: 0 0 20px #d4b66b44;
   transition: .3s;
 }
@@ -87,8 +81,6 @@ h1 {
   transform: scale(1.05);
   box-shadow: 0 0 28px #e8d39a88;
 }
-
-/* CARTA DE NATAL */
 
 #letter {
   max-width: 850px;
@@ -126,8 +118,6 @@ h1 {
   font-style: italic;
 }
 
-/* FOTOS */
-
 .gallery {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
@@ -158,8 +148,6 @@ h1 {
   color: #e7d6b1;
 }
 
-/* NEVE */
-
 .snowflake {
   position: fixed;
   top: -20px;
@@ -187,205 +175,7 @@ h1 {
   }
 }
 
-/* NIGHT CITY */
-
-body.cyber-mode {
-  background: #070711;
-  color: #f5f5ff;
-}
-
-#cyberStage {
-  display: none;
-  min-height: 100vh;
-  padding: 35px 18px 60px;
-  background:
-    radial-gradient(ellipse at 15% 10%, #8b1d6d44, transparent 35%),
-    radial-gradient(ellipse at 85% 30%, #00d9ff22, transparent 40%),
-    linear-gradient(145deg, #080812, #111020 55%, #090912);
-  position: relative;
-  overflow: hidden;
-}
-
-body.cyber-mode #cyberStage {
-  display: block;
-  animation: appear 1.2s ease;
-}
-
-.cyber-grid {
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  opacity: .12;
-  background-image:
-    linear-gradient(#00eaff 1px, transparent 1px),
-    linear-gradient(90deg, #00eaff 1px, transparent 1px);
-  background-size: 45px 45px;
-  mask-image: linear-gradient(to bottom, black, transparent);
-}
-
-.cyber-container {
-  max-width: 900px;
-  margin: 0 auto;
-  position: relative;
-  z-index: 1;
-}
-
-.cyber-label {
-  color: #00eaff;
-  letter-spacing: 5px;
-  font-size: 12px;
-  text-transform: uppercase;
-}
-
-.cyber-title {
-  font-family: Arial, sans-serif;
-  font-size: clamp(36px, 9vw, 72px);
-  font-weight: 900;
-  text-transform: uppercase;
-  color: white;
-  text-shadow:
-    3px 3px #ff287d,
-    -3px -2px #00eaff,
-    0 0 25px #00d9ff88;
-  margin: 18px 0;
-}
-
-.cyber-subtitle {
-  color: #c5c5d9;
-  font-family: Arial, sans-serif;
-  margin-bottom: 35px;
-}
-
-.neon-line {
-  width: 100%;
-  height: 2px;
-  background: linear-gradient(90deg, transparent, #00eaff, #ff287d, transparent);
-  margin: 30px 0;
-  box-shadow: 0 0 15px #00eaff;
-}
-
-.characters {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 18px;
-  margin: 30px 0;
-}
-
-.character-card {
-  background: #151522cc;
-  border: 1px solid #00d9ff66;
-  border-radius: 12px;
-  padding: 22px;
-  text-align: center;
-  box-shadow: 0 0 20px #00d9ff14;
-}
-
-.character-card h3 {
-  font-family: Arial, sans-serif;
-  margin-bottom: 8px;
-  color: #00eaff;
-  letter-spacing: 2px;
-}
-
-.character-card:nth-child(2) {
-  border-color: #ff287d88;
-}
-
-.character-card:nth-child(2) h3 {
-  color: #ff70a9;
-}
-
-.character-card p {
-  color: #c9c9d8;
-  font-size: 14px;
-  line-height: 1.6;
-}
-
-.moon-section {
-  text-align: center;
-  padding: 25px 10px;
-}
-
-.moon {
-  font-size: 65px;
-  filter: drop-shadow(0 0 20px #b7caff);
-  margin-bottom: 12px;
-}
-
-.moon-section h2 {
-  color: #e4e7ff;
-  font-family: Arial, sans-serif;
-  margin-bottom: 15px;
-}
-
-.cyber-letter {
-  background: #11111def;
-  border: 1px solid #ff287d88;
-  border-radius: 14px;
-  padding: clamp(22px, 5vw, 40px);
-  line-height: 1.9;
-  color: #e5e5f2;
-  box-shadow: 0 0 25px #ff287d18;
-  margin: 30px 0;
-}
-
-.cyber-letter h2 {
-  font-family: Arial, sans-serif;
-  color: #ff70a9;
-  margin-bottom: 22px;
-}
-
-.cyber-letter p {
-  white-space: pre-line;
-  margin-bottom: 20px;
-}
-
-.video-container {
-  max-width: 420px;
-  margin: 30px auto;
-  border: 1px solid #00eaff;
-  border-radius: 12px;
-  overflow: hidden;
-  box-shadow: 0 0 25px #00d9ff55;
-  background: #000;
-}
-
-.video-container video {
-  width: 100%;
-  display: block;
-}
-
-.music-button {
-  display: block;
-  margin: 25px auto;
-  padding: 13px 24px;
-  border: 1px solid #00eaff;
-  background: #11111d;
-  color: #00eaff;
-  border-radius: 25px;
-  font-size: 14px;
-  box-shadow: 0 0 15px #00d9ff33;
-}
-
-.music-button:hover {
-  background: #00d9ff;
-  color: #080812;
-}
-
-.status {
-  text-align: center;
-  font-family: Arial, sans-serif;
-  color: #00eaff;
-  font-size: 11px;
-  letter-spacing: 3px;
-  margin-top: 25px;
-}
-
 @media (max-width: 550px) {
-  .characters {
-    grid-template-columns: 1fr;
-  }
-
   .gallery img {
     height: 250px;
   }
@@ -395,119 +185,75 @@ body.cyber-mode #cyberStage {
 
 <body>
 
-<!-- FASE NATAL -->
-
 <section id="christmasStage">
 
   <div id="welcome" class="welcome-content">
-
     <span class="small-title">a little christmas surprise</span>
-
     <h1>Feliz Natal ❤️</h1>
-
     <p>preparei uma coisinha especial pra você...</p>
-
-    <!-- BOTÃO CORRIGIDO: AÇÃO DIRETAMENTE NO HTML -->
 
     <button
       class="gold-button"
       type="button"
-      onclick="
-        document.getElementById('welcome').classList.add('hidden');
-        document.getElementById('letter').classList.remove('hidden');
-        window.scrollTo({top: 0, behavior: 'smooth'});
-      ">
+      onclick="openLetter()">
       abrir minha surpresa ♡
     </button>
-
   </div>
 
-  <!-- PRIMEIRA CARTA -->
-
-  <div id="letter" class="hidden">
+  <div id="letter" hidden>
 
     <div class="letter-card">
-
       <h2>para o meu amor ♡</h2>
 
       <p>feliz natal, meu amorrr. espero que nosso natal seja muito feliz e que a gente consiga aproveitar bastante essa data, mesmo que seja de uma forma simples, o importante pra mim é poder compartilhar esses momentos contigo. quero que a gente passe muito tempo juntos, que ainda tenhamos muitos natais pela frente e que eu possa passar todos os natais restantes da minha vida ao seu lado. quero continuar vivendo coisas contigo, criando lembranças, conhecendo novos lugares, tendo nossas conversas, nossas brincadeiras e até nossos momentos mais bobos, pq são essas pequenas coisas que fazem tudo valer a pena. espero que daqui a alguns anos a gente ainda esteja comemorando essa mesma data juntos, lembrando de como tudo começou e percebendo o quanto ainda temos pra viver. não sei exatamente o que o futuro reserva pra nós, mas sei que quero ter vc nele e que, se depender de mim, ainda vamos compartilhar muitos momentos assim. sou muito feliz por ter vc comigo e espero que esse seja apenas o primeiro de muitos natais que ainda vamos passar juntos. Eu te amo muito, meu amor, feliz natal</p>
 
       <div class="signature">com todo meu amor. ♡</div>
-
     </div>
 
-    <!-- GALERIA -->
-
     <div class="gallery">
-
-      <img
-        src="./Screenshot_20261219-162832.Fotos.png"
-        alt="Nossa primeira lembrança">
-
-      <img
-        src="./Screenshot_20261219-163117.Fotos.png"
-        alt="Uma lembrança especial">
-
-      <img
-        src="./Screenshot_20261219-162914.Fotos.png"
-        alt="Mais uma lembrança nossa">
-
+      <img src="./Screenshot_20261219-162832.Fotos.png" alt="Nossa primeira lembrança">
+      <img src="./Screenshot_20261219-163117.Fotos.png" alt="Uma lembrança especial">
+      <img src="./Screenshot_20261219-162914.Fotos.png" alt="Mais uma lembrança nossa">
     </div>
 
     <div class="transform-area">
-
       <p>mas espera... ainda tem mais uma coisa.</p>
 
-      <button
-        class="gold-button"
-        id="transformButton"
-        type="button"
-        onclick="enterNightCity()">
+      <!-- Abre um arquivo HTML separado, sem repetir a segunda carta nesta página. -->
+      <a class="gold-button" href="./night-city.html">
         agora... música. ♡
-      </button>
-
+      </a>
     </div>
 
   </div>
-
 </section>
 
-<!-- FASE NIGHT CITY -->
+<script>
+function openLetter() {
+  document.getElementById("welcome").hidden = true;
+  document.getElementById("letter").hidden = false;
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
 
-<section id="cyberStage">
+function createSnow() {
+  const snowflake = document.createElement("div");
+  snowflake.classList.add("snowflake");
+  snowflake.textContent = "❄";
+  snowflake.style.left = Math.random() * 100 + "vw";
+  snowflake.style.fontSize = (Math.random() * 10 + 10) + "px";
+  snowflake.style.animationDuration = (Math.random() * 5 + 5) + "s";
+  document.body.appendChild(snowflake);
 
-  <div class="cyber-grid"></div>
+  setTimeout(function() {
+    snowflake.remove();
+  }, 11000);
+}
 
-  <div class="cyber-container">
+setInterval(createSnow, 250);
+</script>
 
-    <div style="text-align:center; padding:45px 0 20px;">
-
-      <span class="cyber-label">welcome to</span>
-
-      <h1 class="cyber-title">Night City</h1>
-
-      <p class="cyber-subtitle">
-        somewhere between the stars and the neon lights.
-      </p>
-
-    </div>
-
-    <div class="neon-line"></div>
-
-    <div class="characters">
-
-      <div class="character-card">
-        <h3>DAVID MARTINEZ</h3>
-        <p>
-          um garoto que queria chegar ao topo,
-          mesmo quando o mundo parecia estar contra ele.
-        </p>
-      </div>
-
-      <div class="character-card">
-        <h3>LUCY KUSHINADA</h3>
-        <p>
-          alguém que só queria alcançar as estrelas,
+</body>
+</html>
           mas encontrou algo que não esperava pelo caminho.
         </p>
       </div>
