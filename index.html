@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Para Você — Natal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,700;1,400&family=Inter:wght@300;400;600&family=Orbitron:wght@600;800;900&family=Share+Tech+Mono&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="mode-christmas">
+  <!-- Canvas de Neve (Natal) -->
+  <canvas id="snow-canvas" aria-hidden="true"></canvas>
+
+  <!-- Efeitos de fundo Cyberpunk (Scanlines, Grid e Glitch) -->
+  <div class="cyber-bg" aria-hidden="true">
+    <div class="cyber-grid"></div>
+    <div class="cyber-scanlines"></div>
+    <div class="cyber-vignette"></div>
+  </div>
+  <div id="glitch-overlay" aria-hidden="true"></div>
+
+  <!-- Áudio -->
+  <audio id="bg-music" loop preload="auto">
+    <source src="musica.mp3" type="audio/mpeg" />
+  </audio>
+
+  <!-- TELA 1: ABERTURA NATALINA -->
+  <section id="intro-screen" class="screen active">
+    <div class="intro-card">
+      <div class="ornament">✦ ❄ ✦</div>
+      <p class="eyebrow">Uma surpresa de Natal</p>
+      <h1 class="intro-title">Feliz Natal,<br />meu amor.</h1>
+      <p class="intro-sub">
+        preparei um cantinho especial para você, com todo o meu carinho.
+      </p>
+      <button id="open-btn" class="btn-christmas">
+        abrir minha cartinha ♡
+      </button>
+      <div class="ornament bottom">✦ ❄ ✦</div>
+    </div>
+  </section>
+
+  <!-- TELA 2: CARTA DE NATAL + 3 FOTOS + BOTÃO "Agora… música." -->
+  <section id="christmas-content" class="screen">
+    <div class="container">
+      <header class="letter-header">
+        <span class="ornament">❧</span>
+        <h2>Para o meu amor</h2>
+      </header>
+
+      <article class="letter-card">
+        <p>
+          <!-- Edite aqui o seu texto simples de Natal -->
+          Feliz Natal, meu amor! Queria aproveitar esse dia para te lembrar do
+          quanto você é importante para mim e de como cada detalhe ao seu lado
+          deixa tudo mais leve.
+        </p>
+        <p>
+          Obrigado por estar comigo em cada momento. Que esse seja apenas mais
+          um de muitos Natais que ainda vamos viver juntos.
+        </p>
+        <p class="signature">com amor, eu. ♡</p>
+      </article>
+
+      <!-- 3 Fotos Separadas (na raiz do repositório) -->
+      <div class="gallery">
+        <figure class="photo-card">
+          <div class="photo-frame">
+            <img
+              src="Screenshot_20261219-163117.Fotos.png"
+              alt="Nossa foto 1"
+              loading="lazy"
+            />
+          </div>
+          <figcaption>um momento nosso ♡</figcaption>
+        </figure>
+
+        <figure class="photo-card">
+          <div class="photo-frame">
+            <img
+              src="Screenshot_20261219-162832.Fotos.png"
+              alt="Nossa foto 2"
+              loading="lazy"
+            />
+          </div>
+          <figcaption>mais uma lembrança ♡</figcaption>
+        </figure>
+
+        <figure class="photo-card">
+          <div class="photo-frame">
+            <img
+              src="Screenshot_20261219-163259.Fotos.png"
+              alt="Nossa foto 3"
+              loading="lazy"
+            />
+          </div>
+          <figcaption>sempre com você ♡</figcaption>
+        </figure>
+      </div>
+
+      <!-- Botão Gatilho da Transição Cyberpunk -->
+      <div class="music-trigger-wrap">
+        <button id="music-btn" class="btn-trigger">
+          Agora… música.
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- TELA 3: MODO CYBERPUNK: EDGERUNNERS -->
+  <section id="cyberpunk-content" class="screen">
+    <div class="cyber-container">
+      <!-- Barra superior estilo HUD Night City -->
+      <header class="hud-bar">
+        <div class="hud-tag">
+          <span class="dot"></span>
+          <span>NC-2076 // LINK ATIVO</span>
+        </div>
+        <div class="hud-track">
+          <span class="track-label">NOW PLAYING</span>
+          <span class="track-name">I Really Want to Stay at Your House</span>
+        </div>
+      </header>
+
+      <!-- Hero David x Lucy -->
+      <div class="cyber-hero">
+        <p class="cyber-kicker">DAVID MARTINEZ × LUCYNA KUSHINADA</p>
+        <h2 class="cyber-title glitch-text" data-text="STAY AT YOUR HOUSE">
+          STAY AT YOUR HOUSE
+        </h2>
+        <p class="cyber-quote">
+          “Eu não preciso de toda a Night City… só queria te levar para a Lua.”
+        </p>
+      </div>
+
+      <!-- Vídeo sem som (clipes David x Lucy) -->
+      <div class="video-shell">
+        <div class="hud-corner tl"></div>
+        <div class="hud-corner tr"></div>
+        <div class="hud-corner bl"></div>
+        <div class="hud-corner br"></div>
+        <video id="cyber-video" muted loop playsinline preload="auto">
+          <source src="video.mp4" type="video/mp4" />
+        </video>
+        <div class="video-overlay-tag">
+          <span>REC ●</span>
+          <span>MEMORY_STREAM: MOON_DREAM.DAT</span>
+        </div>
+      </div>
+
+      <!-- Seu segundo texto -->
+      <article class="cyber-letter">
+        <div class="cyber-letter-header">
+          <span>// ARQUIVO_DESCRIPTOGRAFADO</span>
+          <span>DE: DAVID → PARA: LUCY</span>
+        </div>
+        <div class="cyber-letter-body">
+          <p>
+            <!-- Edite aqui o seu segundo texto Cyberpunk -->
+            Se o mundo inteiro fosse como Night City, eu ainda escolheria correr
+            por você. Como o David com a Lucy, mesmo no meio do caos, o meu
+            sonho mais simples continua sendo te ver sorrir e te levar até a Lua.
+          </p>
+          <p>
+            Obrigado por ser o meu lugar seguro. Feliz Natal, meu amor — hoje e
+            em todas as linhas do tempo.
+          </p>
+        </div>
+        <div class="cyber-stats">
+          <div class="stat-box">
+            <span class="stat-label">DESTINO</span>
+            <span class="stat-value">LUA // 384.400 KM</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-label">CYBERWARE</span>
+            <span class="stat-value">SANDEVISTAN: 100%</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-label">PROMESSA</span>
+            <span class="stat-value">EU × VOCÊ</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- Controle rápido de áudio -->
+      <div class="cyber-controls">
+        <button id="toggle-audio-btn" class="btn-cyber">
+          ❚❚ Pausar Música
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <script src="script.js"></script>
+</body>
+</html>
