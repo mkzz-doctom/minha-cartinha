@@ -1,0 +1,727 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Christmas to Night City ❤️</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Georgia, serif;
+  background: #071b13;
+  color: white;
+  min-height: 100vh;
+  overflow-x: hidden;
+  transition: background 1s ease;
+}
+
+button {
+  cursor: pointer;
+  font-family: inherit;
+  border: none;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* NATAL */
+
+#christmasStage {
+  min-height: 100vh;
+  padding: 35px 18px;
+  background:
+    radial-gradient(circle at top, #17452d, transparent 55%),
+    linear-gradient(145deg, #061b12, #0d3020 60%, #07170f);
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.welcome-content {
+  min-height: 85vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 25px;
+}
+
+.small-title {
+  color: #d8c28b;
+  letter-spacing: 5px;
+  font-size: 12px;
+  text-transform: uppercase;
+}
+
+h1 {
+  font-size: clamp(34px, 8vw, 62px);
+  color: #f3dfac;
+  text-shadow: 0 0 20px #c69b4a55;
+}
+
+.welcome-content p {
+  color: #e8e0d0;
+  font-size: 17px;
+}
+
+.gold-button {
+  padding: 15px 28px;
+  border-radius: 30px;
+  background: linear-gradient(135deg, #e9d39a, #b9944c);
+  color: #182116;
+  font-size: 15px;
+  font-weight: bold;
+  box-shadow: 0 0 20px #d4b66b44;
+  transition: .3s;
+}
+
+.gold-button:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 28px #e8d39a88;
+}
+
+/* CARTA DE NATAL */
+
+#letter {
+  max-width: 850px;
+  margin: 0 auto;
+  padding: 45px 12px;
+  animation: appear 1s ease;
+}
+
+.letter-card {
+  background: #f4ead4;
+  color: #3d3022;
+  border-radius: 15px;
+  padding: clamp(22px, 5vw, 45px);
+  box-shadow: 0 10px 45px #0006;
+  text-align: left;
+  line-height: 1.9;
+}
+
+.letter-card h2 {
+  color: #8c382c;
+  text-align: center;
+  margin-bottom: 25px;
+  font-size: 28px;
+}
+
+.letter-card p {
+  white-space: pre-line;
+  font-size: 16px;
+}
+
+.signature {
+  text-align: right;
+  margin-top: 25px;
+  color: #8c382c;
+  font-style: italic;
+}
+
+/* FOTOS */
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 18px;
+  margin: 35px 0;
+}
+
+.gallery img {
+  width: 100%;
+  height: 280px;
+  object-fit: cover;
+  border-radius: 13px;
+  border: 2px solid #d6bd83;
+  box-shadow: 0 8px 25px #0005;
+  transition: transform .3s;
+}
+
+.gallery img:hover {
+  transform: scale(1.025);
+}
+
+.transform-area {
+  padding: 25px 0 50px;
+}
+
+.transform-area p {
+  margin-bottom: 18px;
+  color: #e7d6b1;
+}
+
+/* NEVE */
+
+.snowflake {
+  position: fixed;
+  top: -20px;
+  color: white;
+  opacity: .8;
+  pointer-events: none;
+  z-index: 10;
+  animation: snowfall linear infinite;
+}
+
+@keyframes snowfall {
+  to {
+    transform: translateY(110vh) rotate(360deg);
+  }
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* NIGHT CITY */
+
+body.cyber-mode {
+  background: #070711;
+  color: #f5f5ff;
+}
+
+#cyberStage {
+  display: none;
+  min-height: 100vh;
+  padding: 35px 18px 60px;
+  background:
+    radial-gradient(ellipse at 15% 10%, #8b1d6d44, transparent 35%),
+    radial-gradient(ellipse at 85% 30%, #00d9ff22, transparent 40%),
+    linear-gradient(145deg, #080812, #111020 55%, #090912);
+  position: relative;
+  overflow: hidden;
+}
+
+body.cyber-mode #cyberStage {
+  display: block;
+  animation: appear 1.2s ease;
+}
+
+.cyber-grid {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: .12;
+  background-image:
+    linear-gradient(#00eaff 1px, transparent 1px),
+    linear-gradient(90deg, #00eaff 1px, transparent 1px);
+  background-size: 45px 45px;
+  mask-image: linear-gradient(to bottom, black, transparent);
+}
+
+.cyber-container {
+  max-width: 900px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 1;
+}
+
+.cyber-label {
+  color: #00eaff;
+  letter-spacing: 5px;
+  font-size: 12px;
+  text-transform: uppercase;
+}
+
+.cyber-title {
+  font-family: Arial, sans-serif;
+  font-size: clamp(36px, 9vw, 72px);
+  font-weight: 900;
+  text-transform: uppercase;
+  color: white;
+  text-shadow:
+    3px 3px #ff287d,
+    -3px -2px #00eaff,
+    0 0 25px #00d9ff88;
+  margin: 18px 0;
+}
+
+.cyber-subtitle {
+  color: #c5c5d9;
+  font-family: Arial, sans-serif;
+  margin-bottom: 35px;
+}
+
+.neon-line {
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #00eaff, #ff287d, transparent);
+  margin: 30px 0;
+  box-shadow: 0 0 15px #00eaff;
+}
+
+.characters {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+  margin: 30px 0;
+}
+
+.character-card {
+  background: #151522cc;
+  border: 1px solid #00d9ff66;
+  border-radius: 12px;
+  padding: 22px;
+  text-align: center;
+  box-shadow: 0 0 20px #00d9ff14;
+}
+
+.character-card h3 {
+  font-family: Arial, sans-serif;
+  margin-bottom: 8px;
+  color: #00eaff;
+  letter-spacing: 2px;
+}
+
+.character-card:nth-child(2) {
+  border-color: #ff287d88;
+}
+
+.character-card:nth-child(2) h3 {
+  color: #ff70a9;
+}
+
+.character-card p {
+  color: #c9c9d8;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.moon-section {
+  text-align: center;
+  padding: 25px 10px;
+}
+
+.moon {
+  font-size: 65px;
+  filter: drop-shadow(0 0 20px #b7caff);
+  margin-bottom: 12px;
+}
+
+.moon-section h2 {
+  color: #e4e7ff;
+  font-family: Arial, sans-serif;
+  margin-bottom: 15px;
+}
+
+.cyber-letter {
+  background: #11111def;
+  border: 1px solid #ff287d88;
+  border-radius: 14px;
+  padding: clamp(22px, 5vw, 40px);
+  line-height: 1.9;
+  color: #e5e5f2;
+  box-shadow: 0 0 25px #ff287d18;
+  margin: 30px 0;
+}
+
+.cyber-letter h2 {
+  font-family: Arial, sans-serif;
+  color: #ff70a9;
+  margin-bottom: 22px;
+}
+
+.cyber-letter p {
+  white-space: pre-line;
+  margin-bottom: 20px;
+}
+
+.video-container {
+  max-width: 420px;
+  margin: 30px auto;
+  border: 1px solid #00eaff;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 0 25px #00d9ff55;
+  background: #000;
+}
+
+.video-container video {
+  width: 100%;
+  display: block;
+}
+
+.music-button {
+  display: block;
+  margin: 25px auto;
+  padding: 13px 24px;
+  border: 1px solid #00eaff;
+  background: #11111d;
+  color: #00eaff;
+  border-radius: 25px;
+  font-size: 14px;
+  box-shadow: 0 0 15px #00d9ff33;
+}
+
+.music-button:hover {
+  background: #00d9ff;
+  color: #080812;
+}
+
+.status {
+  text-align: center;
+  font-family: Arial, sans-serif;
+  color: #00eaff;
+  font-size: 11px;
+  letter-spacing: 3px;
+  margin-top: 25px;
+}
+
+@media (max-width: 550px) {
+  .characters {
+    grid-template-columns: 1fr;
+  }
+
+  .gallery img {
+    height: 250px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- FASE NATAL -->
+
+<section id="christmasStage">
+
+  <div id="welcome" class="welcome-content">
+
+    <span class="small-title">a little christmas surprise</span>
+
+    <h1>Feliz Natal ❤️</h1>
+
+    <p>preparei uma coisinha especial pra você...</p>
+
+    <!-- BOTÃO CORRIGIDO: AÇÃO DIRETAMENTE NO HTML -->
+
+    <button
+      class="gold-button"
+      type="button"
+      onclick="
+        document.getElementById('welcome').classList.add('hidden');
+        document.getElementById('letter').classList.remove('hidden');
+        window.scrollTo({top: 0, behavior: 'smooth'});
+      ">
+      abrir minha surpresa ♡
+    </button>
+
+  </div>
+
+  <!-- PRIMEIRA CARTA -->
+
+  <div id="letter" class="hidden">
+
+    <div class="letter-card">
+
+      <h2>para o meu amor ♡</h2>
+
+      <p>feliz natal, meu amorrr. espero que nosso natal seja muito feliz e que a gente consiga aproveitar bastante essa data, mesmo que seja de uma forma simples, o importante pra mim é poder compartilhar esses momentos contigo. quero que a gente passe muito tempo juntos, que ainda tenhamos muitos natais pela frente e que eu possa passar todos os natais restantes da minha vida ao seu lado. quero continuar vivendo coisas contigo, criando lembranças, conhecendo novos lugares, tendo nossas conversas, nossas brincadeiras e até nossos momentos mais bobos, pq são essas pequenas coisas que fazem tudo valer a pena. espero que daqui a alguns anos a gente ainda esteja comemorando essa mesma data juntos, lembrando de como tudo começou e percebendo o quanto ainda temos pra viver. não sei exatamente o que o futuro reserva pra nós, mas sei que quero ter vc nele e que, se depender de mim, ainda vamos compartilhar muitos momentos assim. sou muito feliz por ter vc comigo e espero que esse seja apenas o primeiro de muitos natais que ainda vamos passar juntos. Eu te amo muito, meu amor, feliz natal</p>
+
+      <div class="signature">com todo meu amor. ♡</div>
+
+    </div>
+
+    <!-- GALERIA -->
+
+    <div class="gallery">
+
+      <img
+        src="./Screenshot_20261219-162832.Fotos.png"
+        alt="Nossa primeira lembrança">
+
+      <img
+        src="./Screenshot_20261219-163117.Fotos.png"
+        alt="Uma lembrança especial">
+
+      <img
+        src="./Screenshot_20261219-162914.Fotos.png"
+        alt="Mais uma lembrança nossa">
+
+    </div>
+
+    <div class="transform-area">
+
+      <p>mas espera... ainda tem mais uma coisa.</p>
+
+      <button
+        class="gold-button"
+        id="transformButton"
+        type="button"
+        onclick="enterNightCity()">
+        agora... música. ♡
+      </button>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- FASE NIGHT CITY -->
+
+<section id="cyberStage">
+
+  <div class="cyber-grid"></div>
+
+  <div class="cyber-container">
+
+    <div style="text-align:center; padding:45px 0 20px;">
+
+      <span class="cyber-label">welcome to</span>
+
+      <h1 class="cyber-title">Night City</h1>
+
+      <p class="cyber-subtitle">
+        somewhere between the stars and the neon lights.
+      </p>
+
+    </div>
+
+    <div class="neon-line"></div>
+
+    <div class="characters">
+
+      <div class="character-card">
+        <h3>DAVID MARTINEZ</h3>
+        <p>
+          um garoto que queria chegar ao topo,
+          mesmo quando o mundo parecia estar contra ele.
+        </p>
+      </div>
+
+      <div class="character-card">
+        <h3>LUCY KUSHINADA</h3>
+        <p>
+          alguém que só queria alcançar as estrelas,
+          mas encontrou algo que não esperava pelo caminho.
+        </p>
+      </div>
+
+    </div>
+
+    <div class="moon-section">
+
+      <div class="moon">🌙</div>
+
+      <h2>To the moon and back.</h2>
+
+      <p style="color:#bcbcd2; line-height:1.8;">
+        algumas histórias continuam vivendo dentro da gente,
+        mesmo depois que as luzes se apagam.
+      </p>
+
+    </div>
+
+    <div class="neon-line"></div>
+
+    <!-- SEGUNDA CARTA -->
+
+    <div class="cyber-letter">
+
+      <h2>uma última coisa...</h2>
+
+      <p>às vezes eu fico pensando em tudo que ainda quero viver contigo e em quantas coisas ainda temos pela frente. quero passar muito tempo ao seu lado, quero conhecer cada vez mais de vc, descobrir novos detalhes, conhecer suas manias, seus gostos, seus sonhos e até aquelas pequenas coisas que talvez nem vc perceba sobre si mesma. quero continuar tendo a oportunidade de te conhecer mesmo depois de muito tempo juntos, pq não quero que a gente chegue a um ponto em que ache que já sabe tudo um do outro. sempre vai existir alguma coisa nova pra descobrir, alguma lembrança pra construir e algum motivo pra se apaixonar mais uma vez.
+
+eu quero estar presente na sua vida, não apenas nos dias bons, quando tudo estiver dando certo, mas também nos dias comuns, naqueles em que não acontece absolutamente nada de especial. quero ser alguém com quem vc possa compartilhar suas conquistas, suas preocupações, suas ideias aleatórias e até as coisas mais insignificantes do seu dia. quero que a gente tenha liberdade pra ser quem realmente é, sem precisar fingir que está tudo bem o tempo inteiro, sem medo de demonstrar sentimentos e sem deixar que pequenas dificuldades sejam maiores do que tudo que construímos.
+
+e sabe, eu não quero que nosso relacionamento seja feito apenas de datas especiais, presentes ou grandes declarações. quero que nosso amor esteja presente nas coisas mais simples, em uma conversa antes de dormir, em uma brincadeira inesperada, em um dia qualquer que acaba se tornando especial só porque estamos juntos. quero olhar pra trás daqui a alguns anos e perceber que tivemos muito mais do que momentos bonitos, tivemos uma história inteira, com fases diferentes, mudanças, aprendizados e tantas lembranças que nem conseguiríamos contar todas.
+
+não consigo prever como serão os próximos anos, nem tudo que vai acontecer durante esse tempo, mas tenho muita vontade de descobrir cada parte desse futuro contigo. quero comemorar suas conquistas, acompanhar seu crescimento, ver seus sonhos se realizando e continuar tendo a oportunidade de fazer parte da sua história. quero que a gente ainda tenha muitos aniversários, muitos natais, muitas comemorações e incontáveis dias comuns pela frente. quero que, mesmo depois de tanto tempo, a gente ainda encontre motivos pra ficar conversando por horas, rir das mesmas besteiras e demonstrar o quanto é bom ter um ao outro.
+
+eu gosto de ter vc na minha vida, gosto de poder chamar vc de minha namorada e, principalmente, gosto de saber que estamos construindo algo que é nosso. não quero que vc pense que precisa ser perfeita ou fazer alguma coisa extraordinária pra merecer meu amor, eu quero vc sendo vc mesma, com suas qualidades, seus defeitos, suas mudanças e tudo aquilo que faz parte de quem vc é. não espero que todos os nossos dias sejam iguais aos melhores que já tivemos, só espero que a gente continue tendo vontade de compartilhar a vida um com o outro.
+
+se existe algo que eu desejo de verdade, é que o tempo passe e, quando a gente olhar pra trás, ainda tenha a certeza de que valeu a pena cada momento que escolhemos passar juntos. quero que vc continue sendo parte dos meus planos, das minhas lembranças e de tudo aquilo que ainda desejo conquistar. não quero viver apenas uma fase bonita contigo, quero ter a oportunidade de viver muitas outras, crescer ao seu lado e continuar escolhendo vc mesmo quando nossa vida estiver completamente diferente de como é hoje.
+
+eu te amo muito, meu amor, e espero que vc nunca precise duvidar do espaço que ocupa na minha vida. ainda temos tanta coisa pra viver, tantos lugares pra conhecer, tantas histórias pra criar e tantos momentos que sequer imaginamos. e, sinceramente, não consigo pensar em alguém com quem gostaria mais de compartilhar tudo isso do que vc.</p>
+
+    </div>
+
+    <!-- VÍDEO DAVID E LUCY -->
+
+    <div class="video-container">
+
+      <video
+        id="coupleVideo"
+        src="./video.mp4"
+        muted
+        loop
+        playsinline
+        preload="metadata">
+      </video>
+
+    </div>
+
+    <!-- CONTROLE DA MÚSICA -->
+
+    <button
+      class="music-button"
+      id="musicButton"
+      type="button"
+      onclick="toggleMusic()">
+      pausar música ♡
+    </button>
+
+    <p class="status" id="musicStatus">
+      NIGHT CITY // CONNECTED
+    </p>
+
+  </div>
+
+</section>
+
+<!-- ÁUDIO -->
+
+<audio id="musica" preload="auto" loop>
+  <source src="./musica.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+
+/* ELEMENTOS */
+
+const music = document.getElementById("musica");
+const musicButton = document.getElementById("musicButton");
+const video = document.getElementById("coupleVideo");
+const musicStatus = document.getElementById("musicStatus");
+
+
+/* TRANSFORMAÇÃO NIGHT CITY */
+
+async function enterNightCity() {
+
+  document.body.classList.add("cyber-mode");
+
+  window.scrollTo({
+    top: 0,
+    behavior: "smooth"
+  });
+
+  musicStatus.textContent = "CONNECTING TO NIGHT CITY...";
+
+  try {
+
+    await music.play();
+
+    musicButton.textContent = "pausar música ♡";
+    musicStatus.textContent = "NIGHT CITY // CONNECTED";
+
+  } catch (error) {
+
+    musicStatus.textContent = "MUSIC // PLAYBACK ERROR";
+
+    alert(
+      "Não foi possível reproduzir a música. Confira se musica.mp3 está na raiz do repositório."
+    );
+
+  }
+
+  video.play().catch(function() {
+    console.log("Não foi possível iniciar o vídeo.");
+  });
+
+}
+
+
+/* PAUSAR E CONTINUAR MÚSICA */
+
+async function toggleMusic() {
+
+  if (music.paused) {
+
+    try {
+
+      await music.play();
+
+      musicButton.textContent = "pausar música ♡";
+      musicStatus.textContent = "NIGHT CITY // PLAYING";
+
+    } catch (error) {
+
+      musicStatus.textContent = "MUSIC // PLAYBACK ERROR";
+
+    }
+
+  } else {
+
+    music.pause();
+
+    musicButton.textContent = "continuar música ♡";
+    musicStatus.textContent = "NIGHT CITY // PAUSED";
+
+  }
+
+}
+
+
+/* NEVE */
+
+function createSnow() {
+
+  if (document.body.classList.contains("cyber-mode")) {
+    return;
+  }
+
+  const snowflake = document.createElement("div");
+
+  snowflake.classList.add("snowflake");
+  snowflake.textContent = "❄";
+
+  snowflake.style.left = Math.random() * 100 + "vw";
+  snowflake.style.fontSize = (Math.random() * 10 + 10) + "px";
+  snowflake.style.animationDuration = (Math.random() * 5 + 5) + "s";
+
+  document.body.appendChild(snowflake);
+
+  setTimeout(function() {
+    snowflake.remove();
+  }, 11000);
+
+}
+
+setInterval(createSnow, 250);
+
+</script>
+
+</body>
+</html>
+      </p>
+    </div>
+
+    <div class="neon-line"></div>
+
+    <div class="cyber-letter">
+
+      <h2>uma última coisa...</h2>
+
+      <!--
+        COLE AQUI O TEXTO COMPLETO DA SEGUNDA CARTA.
+        O conteúdo original não estava disponível integralmente
+        para esta reconstrução.
+      -->
+
+      
+<p>
+às vezes eu fico pensando em tudo que ainda quero viver contigo e em quantas coisas ainda temos pela frente. quero passar muito tempo ao seu lado, quero conhecer cada vez mais de vc, descobrir novos detalhes, conhecer suas manias, seus gostos, seus sonhos e até aquelas pequenas coisas que talvez nem vc perceba sobre si mesma. quero continuar tendo a oportunidade de te conhecer mesmo depois de muito tempo juntos, pq não quero que a gente chegue a um ponto em que ache que já sabe tudo um do outro. sempre vai existir alguma coisa nova pra descobrir, alguma lembrança pra construir e algum motivo pra se apaixonar mais uma vez.
+
+eu quero estar presente na sua vida, não apenas nos dias bons, quando tudo estiver dando certo, mas também nos dias comuns, naqueles em que não acontece absolutamente nada de especial. quero ser alguém com quem vc possa compartilhar suas conquistas, suas preocupações, suas ideias aleatórias e até as coisas mais insignificantes do seu dia. quero que a gente tenha liberdade pra ser quem realmente é, sem precisar fingir que está tudo bem o tempo inteiro, sem medo de demonstrar sentimentos e sem deixar que pequenas dificuldades sejam maiores do que tudo que construímos.
+
+e sabe, eu não quero que nosso relacionamento seja feito apenas de datas especiais, presentes ou grandes declarações. quero que nosso amor esteja presente nas coisas mais simples, em uma conversa antes de dormir, em uma brincadeira inesperada, em um dia qualquer que acaba se tornando especial só porque estamos juntos. quero olhar pra trás daqui a alguns anos e perceber que tivemos muito mais do que momentos bonitos, tivemos uma história inteira, com fases diferentes, mudanças, aprendizados e tantas lembranças que nem conseguiríamos contar todas.
+
+não consigo prever como serão os próximos anos, nem tudo que vai acontecer durante esse tempo, mas tenho muita vontade de descobrir cada parte desse futuro contigo. quero comemorar suas conquistas, acompanhar seu crescimento, ver seus sonhos se realizando e continuar tendo a oportunidade de fazer parte da sua história. quero que a gente ainda tenha muitos aniversários, muitos natais, muitas comemorações e incontáveis dias comuns pela frente. quero que, mesmo depois de tanto tempo, a gente ainda encontre motivos pra ficar conversando por horas, rir das mesmas besteiras e demonstrar o quanto é bom ter um ao outro.
+
+eu gosto de ter vc na minha vida, gosto de poder chamar vc de minha namorada e, principalmente, gosto de saber que estamos construindo algo que é nosso. não quero que vc pense que precisa ser perfeita ou fazer alguma coisa extraordinária pra merecer meu amor, eu quero vc sendo vc mesma, com suas qualidades, seus defeitos, suas mudanças e tudo aquilo que faz parte de quem vc é
