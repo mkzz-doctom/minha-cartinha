@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -18,12 +19,6 @@ body {
   color: white;
   min-height: 100vh;
   overflow-x: hidden;
-}
-
-button {
-  cursor: pointer;
-  font-family: inherit;
-  border: none;
 }
 
 #christmasStage {
@@ -73,8 +68,11 @@ h1 {
   font-size: 15px;
   font-weight: bold;
   text-decoration: none;
+  border: none;
   box-shadow: 0 0 20px #d4b66b44;
   transition: .3s;
+  cursor: pointer;
+  font-family: inherit;
 }
 
 .gold-button:hover {
@@ -82,11 +80,30 @@ h1 {
   box-shadow: 0 0 28px #e8d39a88;
 }
 
+/* CONTROLE DA CARTA */
+
+#reveal-toggle {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
 #letter {
+  display: none;
   max-width: 850px;
   margin: 0 auto;
   padding: 45px 12px;
+}
+
+#reveal-toggle:checked ~ #letter {
+  display: block;
   animation: appear 1s ease;
+}
+
+#reveal-toggle:checked ~ #welcome {
+  display: none;
 }
 
 .letter-card {
@@ -187,61 +204,67 @@ h1 {
 
 <section id="christmasStage">
 
+  <input
+    type="checkbox"
+    id="reveal-toggle"
+  >
+
   <div id="welcome" class="welcome-content">
     <span class="small-title">a little christmas surprise</span>
+
     <h1>Feliz Natal ❤️</h1>
+
     <p>preparei uma coisinha especial pra você...</p>
 
-    <button
-      class="gold-button"
-      type="button"
-      onclick="openLetter()">
+    <label
+      for="reveal-toggle"
+      class="gold-button">
       abrir minha surpresa ♡
-    </button>
+    </label>
   </div>
 
-  <div id="letter" hidden>
+  <div id="letter">
 
     <div class="letter-card">
       <h2>para o meu amor ♡</h2>
 
       <p>feliz natal, meu amorrr. espero que nosso natal seja muito feliz e que a gente consiga aproveitar bastante essa data, mesmo que seja de uma forma simples, o importante pra mim é poder compartilhar esses momentos contigo. quero que a gente passe muito tempo juntos, que ainda tenhamos muitos natais pela frente e que eu possa passar todos os natais restantes da minha vida ao seu lado. quero continuar vivendo coisas contigo, criando lembranças, conhecendo novos lugares, tendo nossas conversas, nossas brincadeiras e até nossos momentos mais bobos, pq são essas pequenas coisas que fazem tudo valer a pena. espero que daqui a alguns anos a gente ainda esteja comemorando essa mesma data juntos, lembrando de como tudo começou e percebendo o quanto ainda temos pra viver. não sei exatamente o que o futuro reserva pra nós, mas sei que quero ter vc nele e que, se depender de mim, ainda vamos compartilhar muitos momentos assim. sou muito feliz por ter vc comigo e espero que esse seja apenas o primeiro de muitos natais que ainda vamos passar juntos. Eu te amo muito, meu amor, feliz natal</p>
 
-      <div class="signature">com todo meu amor. ♡</div>
+      <div class="signature">
+        com todo meu amor. ♡
+      </div>
     </div>
 
     <div class="gallery">
       <img src="./Screenshot_20261219-162832.Fotos.png" alt="Nossa primeira lembrança">
+
       <img src="./Screenshot_20261219-163117.Fotos.png" alt="Uma lembrança especial">
+
       <img src="./Screenshot_20261219-162914.Fotos.png" alt="Mais uma lembrança nossa">
     </div>
 
     <div class="transform-area">
       <p>mas espera... ainda tem mais uma coisa.</p>
 
-      <!-- Abre um arquivo HTML separado, sem repetir a segunda carta nesta página. -->
       <a class="gold-button" href="./night-city.html">
         agora... música. ♡
       </a>
     </div>
 
   </div>
+
 </section>
 
 <script>
-function openLetter() {
-  document.getElementById("welcome").hidden = true;
-  document.getElementById("letter").hidden = false;
-  window.scrollTo({ top: 0, behavior: "smooth" });
-}
-
 function createSnow() {
   const snowflake = document.createElement("div");
+
   snowflake.classList.add("snowflake");
   snowflake.textContent = "❄";
   snowflake.style.left = Math.random() * 100 + "vw";
   snowflake.style.fontSize = (Math.random() * 10 + 10) + "px";
   snowflake.style.animationDuration = (Math.random() * 5 + 5) + "s";
+
   document.body.appendChild(snowflake);
 
   setTimeout(function() {
