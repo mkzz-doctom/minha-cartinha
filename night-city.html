@@ -438,50 +438,88 @@ const musicButton = document.getElementById("musicButton");
 const video = document.getElementById("coupleVideo");
 const musicStatus = document.getElementById("musicStatus");
 
-/* CONTROLE DA MÚSICA */
+/* ATUALIZAR BOTÃO E STATUS */
 
 function updateMusicStatus() {
+
   if (music.paused) {
+
     musicButton.textContent = "tocar música ♡";
-    musicStatus.textContent = "NIGHT CITY // READY";
+    musicStatus.textContent = "NIGHT CITY // PAUSED";
+
   } else {
+
     musicButton.textContent = "pausar música ♡";
     musicStatus.textContent = "NIGHT CITY // PLAYING";
+
   }
+
 }
 
-async function toggleMusic() {
-  if (music.paused) {
-    try {
-      await music.play();
-      updateMusicStatus();
-    } catch (error) {
-      musicStatus.textContent = "NIGHT CITY // TAP TO PLAY";
-    }
-  } else {
-    music.pause();
-    updateMusicStatus();
-  }
-}
-
-/* REPRODUÇÃO AUTOMÁTICA */
+/* INICIAR MÚSICA */
 
 async function startMusic() {
+
+  if (!music.paused) {
+    return;
+  }
+
   try {
+
     await music.play();
     updateMusicStatus();
+
   } catch (error) {
+
     musicStatus.textContent = "NIGHT CITY // TAP TO PLAY";
+
   }
+
 }
+
+/* BOTÃO DE MÚSICA */
+
+async function toggleMusic() {
+
+  if (music.paused) {
+
+    await startMusic();
+
+  } else {
+
+    music.pause();
+    updateMusicStatus();
+
+  }
+
+}
+
+/* PRIMEIRO TOQUE EM QUALQUER LUGAR */
+
+document.addEventListener("pointerdown", function(event) {
+
+  /* O botão de música possui seu próprio controle */
+  if (event.target.closest("#musicButton")) {
+    return;
+  }
+
+  /* Se já estiver tocando, não faz nada */
+  if (!music.paused) {
+    return;
+  }
+
+  /* Tenta iniciar durante a interação do usuário */
+  startMusic();
+
+}, true);
+
+/* TENTATIVA DE REPRODUÇÃO AUTOMÁTICA */
+
+startMusic();
 
 /* VÍDEO */
 
 video.play().catch(() => {});
-
-/* INICIAR AO ABRIR A PÁGINA */
-
-startMusic();
 
 </script>
 
