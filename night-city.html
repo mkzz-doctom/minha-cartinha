@@ -440,37 +440,48 @@ const musicStatus = document.getElementById("musicStatus");
 
 /* CONTROLE DA MÚSICA */
 
-async function toggleMusic() {
-
+function updateMusicStatus() {
   if (music.paused) {
-
-    try {
-
-      await music.play();
-
-      musicButton.textContent = "pausar música ♡";
-      musicStatus.textContent = "NIGHT CITY // PLAYING";
-
-    } catch(error) {
-
-      musicStatus.textContent = "MUSIC // PLAYBACK ERROR";
-
-    }
-
+    musicButton.textContent = "tocar música ♡";
+    musicStatus.textContent = "NIGHT CITY // READY";
   } else {
-
-    music.pause();
-
-    musicButton.textContent = "continuar música ♡";
-    musicStatus.textContent = "NIGHT CITY // PAUSED";
-
+    musicButton.textContent = "pausar música ♡";
+    musicStatus.textContent = "NIGHT CITY // PLAYING";
   }
+}
 
+async function toggleMusic() {
+  if (music.paused) {
+    try {
+      await music.play();
+      updateMusicStatus();
+    } catch (error) {
+      musicStatus.textContent = "NIGHT CITY // TAP TO PLAY";
+    }
+  } else {
+    music.pause();
+    updateMusicStatus();
+  }
+}
+
+/* REPRODUÇÃO AUTOMÁTICA */
+
+async function startMusic() {
+  try {
+    await music.play();
+    updateMusicStatus();
+  } catch (error) {
+    musicStatus.textContent = "NIGHT CITY // TAP TO PLAY";
+  }
 }
 
 /* VÍDEO */
 
 video.play().catch(() => {});
+
+/* INICIAR AO ABRIR A PÁGINA */
+
+startMusic();
 
 </script>
 
